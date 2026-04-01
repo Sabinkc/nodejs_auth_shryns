@@ -10,6 +10,17 @@ async function registerUser(req, res) {
     password,
   });
 
+  const isUserCreated = await userModel.findOne({
+    email: email,
+  });
+  console.log(isUserCreated);
+
+  // if (isUserCreated) {
+  //   return res.status(400).json({
+  //     message: "User already exists",
+  //   });
+  // }
+
   const token = jwt.sign(
     {
       id: user._id,
@@ -17,9 +28,11 @@ async function registerUser(req, res) {
     process.env.JWT_SECRET,
   );
 
+  res.cookie("token", token);
+
   res.status(201).json({
     message: "User created successfully",
-    token: token,
+    // token: token,
     user: user,
   });
 }
